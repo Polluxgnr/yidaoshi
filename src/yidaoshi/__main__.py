@@ -31,7 +31,7 @@ class WebModel:
     def probabilities(self, features: np.ndarray) -> np.ndarray:
         from scipy.special import erf
 
-        h = (np.asarray(features, float) - self.mean) / self.std
+        h = (np.asarray(features, float)[..., : len(self.mean)] - self.mean) / self.std
         for i, (W, b) in enumerate(self.layers):
             h = h @ W.T + b
             if i < len(self.layers) - 1:

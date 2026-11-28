@@ -28,18 +28,25 @@ def style(ax, grid: bool = True):
         ax.set_axisbelow(True)
 
 
-def draw_hand(ax, c: np.ndarray, title: str | None = None, alpha: float = 1.0):
-    """Draw canonical landmarks (21, 2), y up."""
+def draw_hand(ax, c: np.ndarray, title: str | None = None, alpha: float = 1.0, fit: bool = False,
+              lw: float = 2.0):  # fmt: skip
+    """Draw canonical landmarks (21, 2), y up. ``fit`` zooms on the hand."""
     for name, j in FINGERS.items():
         chain = [0, *j]
-        ax.plot(c[chain, 0], c[chain, 1], color=FINGER_COLORS[name], lw=2, alpha=alpha,
+        ax.plot(c[chain, 0], c[chain, 1], color=FINGER_COLORS[name], lw=lw, alpha=alpha,
                 solid_capstyle="round")  # fmt: skip
     palm = [0, 5, 9, 13, 17, 0]
     ax.plot(c[palm, 0], c[palm, 1], color=GREY, lw=1, alpha=alpha)
     ax.scatter(c[:, 0], c[:, 1], s=6, color=INK, zorder=3, alpha=alpha)
     ax.set_aspect("equal")
-    ax.set_xlim(-1.6, 1.6)
-    ax.set_ylim(-0.4, 2.8)
+    if fit:
+        cx, cy = (c[:, 0].min() + c[:, 0].max()) / 2, (c[:, 1].min() + c[:, 1].max()) / 2
+        r = max(np.ptp(c[:, 0]), np.ptp(c[:, 1])) / 2 + 0.15
+        ax.set_xlim(cx - r, cx + r)
+        ax.set_ylim(cy - r, cy + r)
+    else:
+        ax.set_xlim(-1.6, 1.6)
+        ax.set_ylim(-0.4, 2.8)
     ax.axis("off")
     if title:
         ax.set_title(title, fontsize=9, color=INK)

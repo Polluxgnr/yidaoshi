@@ -58,8 +58,11 @@ def fit(train, epochs):
     def epoch_data(ep):
         return featurize(tilt_jitter(train.lm, np.random.default_rng(SEED + ep))), train.y
 
-    X0, _ = epoch_data(-1)
-    return MLPClassifier(epochs=epochs).fit(X0, train.y, epoch_data=epoch_data, log=lambda m: None)
+    X0, _ = epoch_data(10_000)  # a separate augmentation draw for the scaler statistics
+    X0 = X0[:, :42]  # the shipped model reads the 42 canonical coordinates
+    return MLPClassifier(epochs=epochs).fit(
+        X0, train.y, epoch_data=lambda ep: (epoch_data(ep)[0][:, :42], train.y), log=lambda m: None
+    )
 
 
 def main(epochs: int = 15) -> None:

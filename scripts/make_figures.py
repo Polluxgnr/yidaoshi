@@ -122,11 +122,11 @@ def fig_slices() -> None:
 
 def fig_gestures() -> None:
     icons = json.loads((WEB / "model.json").read_text())["icons"]
-    fig = new_fig(8.0, 1.9)
+    fig = new_fig(10.0, 1.6)
     for k in range(1, 11):
         ax = fig.add_subplot(1, 10, k)
         c = np.array(icons[str(k)])
-        draw_hand(ax, c, f"{k}")
+        draw_hand(ax, c, f"{k}", fit=True, lw=2.6)
     fig.tight_layout()
     fig.savefig(FIG / "gestures.png", facecolor=SURFACE)
     plt.close(fig)

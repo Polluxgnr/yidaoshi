@@ -141,7 +141,13 @@ def main(model_path: str) -> None:
     canon = canonicalize(val.lm)
     spec = mlp_to_spec(model, t, class_icons(canon, val.y))
     write(spec, WEB / "model.json")
-    np.savez(RESULTS / "test_predictions.npz", y=y, p=pt, source=test.source, user=people)
+    np.savez(
+        RESULTS / "test_predictions.npz",
+        y=y,
+        p=pt,
+        source=test.source.astype("U5"),
+        user=people.astype("U80"),
+    )  # fixed-width text: loadable without pickle
     print("exported", WEB / "model.json", f"({model.n_params} weights)")
 
 

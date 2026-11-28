@@ -24,7 +24,8 @@ export class Model {
 
   logits(features) {
     const { mean, std, layers } = this.spec;
-    let h = features.map((v, i) => (v - mean[i]) / std[i]);
+    // the network may use only the first features (e.g. the 42 coordinates)
+    let h = features.slice(0, mean.length).map((v, i) => (v - mean[i]) / std[i]);
     layers.forEach((L, k) => {
       const out = new Array(L.b.length);
       for (let o = 0; o < L.b.length; o++) {

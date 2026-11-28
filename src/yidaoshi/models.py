@@ -121,9 +121,9 @@ class MLPClassifier:
     @torch.no_grad()
     def logits(self, X):
         self.model_.eval()
-        return self.model_(
-            torch.from_numpy(((X - self.mean_) / self.std_).astype(np.float32))
-        ).numpy()
+        X = X[:, : len(self.mean_)]  # a model trained on the coordinates only ignores the rest
+        Z = (X - self.mean_) / self.std_
+        return self.model_(torch.from_numpy(Z.astype(np.float32))).numpy()
 
     def predict_proba(self, X, temperature: float = 1.0):
         z = self.logits(X) / temperature

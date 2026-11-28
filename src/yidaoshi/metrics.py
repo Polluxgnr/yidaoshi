@@ -17,7 +17,8 @@ def accuracy(y, p) -> float:
 
 
 def macro_f1(y, p) -> float:
-    return float(f1_score(y, p, labels=list(range(N_CLASSES)), average="macro", zero_division=0))
+    """Mean F1 over the classes present in ``y`` (a class with no example cannot be scored)."""
+    return float(f1_score(y, p, labels=np.unique(y), average="macro", zero_division=0))
 
 
 def per_class_recall(y, p) -> dict[str, float]:

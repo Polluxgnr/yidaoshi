@@ -15,3 +15,6 @@ experiments_*.log
 Thumbs.db
 .vscode/
 .idea/
+.claude/
+docs/results/test_predictions.npz
+web/_*.mjs

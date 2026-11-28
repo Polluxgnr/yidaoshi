@@ -24,7 +24,7 @@ def mlp_to_spec(model: MLPClassifier, temperature: float, icons: dict[str, list]
                            "b": np.round(m.bias.detach().numpy().astype(np.float64), 6).tolist()})  # fmt: skip
     return {
         "classes": CLASSES,
-        "features": FEATURE_NAMES,
+        "features": FEATURE_NAMES[: len(model.mean_)],
         "mean": np.round(model.mean_.astype(np.float64), 6).tolist(),
         "std": np.round(model.std_.astype(np.float64), 6).tolist(),
         "layers": layers,

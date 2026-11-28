@@ -1,0 +1,509 @@
+{
+  "n_hands": 177976,
+  "n_people": 4099,
+  "accuracy_all": [
+    0.979997303007147,
+    0.9777674442316464,
+    0.9818933016869056
+  ],
+  "macro_f1_all": [
+    0.9797129721758246,
+    0.9779850843794636,
+    0.9812762980025742
+  ],
+  "accuracy_real": [
+    0.9782367989003856,
+    0.9757755827659033,
+    0.9803104950160199
+  ],
+  "macro_f1_real": [
+    0.9776243542667191,
+    0.9754831939678381,
+    0.9794965152220719
+  ],
+  "recall": {
+    "none": 0.9645648493057907,
+    "1": 0.9867207298530157,
+    "2": 0.9918970930821432,
+    "3": 0.9920499144611049,
+    "4": 0.9971825316965184,
+    "5": 0.9985916437529341,
+    "6": 0.9914910858995137,
+    "7": 0.999231877100336,
+    "8": 0.9780539772727272,
+    "9": 0.9873259721555449,
+    "10": 0.9901578839450482
+  },
+  "confusion": [
+    [
+      71209,
+      274,
+      390,
+      46,
+      126,
+      1207,
+      111,
+      6,
+      108,
+      40,
+      308
+    ],
+    [
+      65,
+      9734,
+      13,
+      0,
+      0,
+      3,
+      5,
+      1,
+      14,
+      12,
+      18
+    ],
+    [
+      72,
+      35,
+      19586,
+      20,
+      5,
+      7,
+      0,
+      6,
+      3,
+      3,
+      9
+    ],
+    [
+      22,
+      3,
+      22,
+      9858,
+      22,
+      3,
+      0,
+      1,
+      4,
+      1,
+      1
+    ],
+    [
+      5,
+      0,
+      3,
+      3,
+      4955,
+      3,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      10,
+      0,
+      1,
+      1,
+      7,
+      14890,
+      1,
+      0,
+      0,
+      0,
+      1
+    ],
+    [
+      24,
+      10,
+      0,
+      0,
+      0,
+      4,
+      4894,
+      0,
+      3,
+      1,
+      0
+    ],
+    [
+      8,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      10407,
+      0,
+      0,
+      0
+    ],
+    [
+      172,
+      68,
+      2,
+      3,
+      0,
+      19,
+      5,
+      1,
+      13771,
+      7,
+      32
+    ],
+    [
+      20,
+      9,
+      1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      3,
+      10283,
+      98
+    ],
+    [
+      15,
+      5,
+      0,
+      0,
+      2,
+      0,
+      0,
+      5,
+      1,
+      20,
+      4829
+    ]
+  ],
+  "calibration": {
+    "temperature": 0.646812862655476,
+    "ece_val_before": 0.06215522096173861,
+    "ece_val_after": 0.003222728657226662,
+    "ece_test_before": 0.05975259089293283,
+    "ece_test_after": 0.003071624622497049
+  },
+  "slices": {
+    "gender": {
+      "female": {
+        "n_hands": 85272,
+        "n_people": 2431,
+        "accuracy": [
+          0.9784688995215312,
+          0.9754294988716103,
+          0.9813746401326666
+        ]
+      },
+      "male": {
+        "n_hands": 71854,
+        "n_people": 2510,
+        "accuracy": [
+          0.97798313246305,
+          0.9744261060004598,
+          0.9807973117369486
+        ]
+      }
+    },
+    "race": {
+      "White": {
+        "n_hands": 136818,
+        "n_people": 3376,
+        "accuracy": [
+          0.9798564516364806,
+          0.9775893415770093,
+          0.9822408999864074
+        ]
+      },
+      "Asian": {
+        "n_hands": 6767,
+        "n_people": 712,
+        "accuracy": [
+          0.978572484114083,
+          0.9724399347886721,
+          0.985093202547052
+        ]
+      },
+      "Black": {
+        "n_hands": 7504,
+        "n_people": 499,
+        "accuracy": [
+          0.9758795309168443,
+          0.9706579548855814,
+          0.9808228257257064
+        ]
+      },
+      "Indian": {
+        "n_hands": 3318,
+        "n_people": 407,
+        "accuracy": [
+          0.9779987944544907,
+          0.9706324086857887,
+          0.9845070161221191
+        ]
+      }
+    },
+    "age": {
+      "18-25": {
+        "n_hands": 29077,
+        "n_people": 1994,
+        "accuracy": [
+          0.9815317948894315,
+          0.978320551045245,
+          0.9843786140609131
+        ]
+      },
+      "25-35": {
+        "n_hands": 47835,
+        "n_people": 2452,
+        "accuracy": [
+          0.9794083829831713,
+          0.9771695084172741,
+          0.9818937828262818
+        ]
+      },
+      "35-45": {
+        "n_hands": 42617,
+        "n_people": 1780,
+        "accuracy": [
+          0.9772625947391886,
+          0.9721912098977278,
+          0.9810016434528174
+        ]
+      },
+      "45-55": {
+        "n_hands": 18497,
+        "n_people": 777,
+        "accuracy": [
+          0.9745904741309401,
+          0.9685364849121181,
+          0.9790716101636283
+        ]
+      },
+      "55-100": {
+        "n_hands": 6208,
+        "n_people": 237,
+        "accuracy": [
+          0.9594072164948454,
+          0.9427527504582264,
+          0.9752173606756621
+        ]
+      }
+    },
+    "orientation": {
+      "-180 to -135 deg": {
+        "n_hands": 8546,
+        "n_people": 1455,
+        "accuracy": [
+          0.9376316405335829,
+          0.9210091183991922,
+          0.9506061112643924
+        ]
+      },
+      "-135 to -45 deg": {
+        "n_hands": 11595,
+        "n_people": 2362,
+        "accuracy": [
+          0.9432514014661492,
+          0.9328337177786182,
+          0.9507514322072708
+        ]
+      },
+      "-45 to 45 deg": {
+        "n_hands": 112757,
+        "n_people": 3844,
+        "accuracy": [
+          0.9892512216536445,
+          0.9869987674200871,
+          0.9909578892388913
+        ]
+      },
+      "45 to 135 deg": {
+        "n_hands": 13670,
+        "n_people": 2655,
+        "accuracy": [
+          0.9536942209217264,
+          0.9417852652260525,
+          0.9624005443354318
+        ]
+      },
+      "135 to 181 deg": {
+        "n_hands": 10578,
+        "n_people": 1614,
+        "accuracy": [
+          0.9636982416335791,
+          0.9564591166109917,
+          0.9706992355775635
+        ]
+      }
+    },
+    "hand_size": {
+      "0.005-0.049": {
+        "n_hands": 31430,
+        "n_people": 1937,
+        "accuracy": [
+          0.9566337893732103,
+          0.9475070353129194,
+          0.9638310896171721
+        ]
+      },
+      "0.049-0.064": {
+        "n_hands": 31430,
+        "n_people": 2683,
+        "accuracy": [
+          0.9775692013999364,
+          0.9735919503758523,
+          0.9807908533364489
+        ]
+      },
+      "0.064-0.078": {
+        "n_hands": 31430,
+        "n_people": 3074,
+        "accuracy": [
+          0.9836780146356984,
+          0.9812492255528392,
+          0.9862871757065835
+        ]
+      },
+      "0.078-0.097": {
+        "n_hands": 31430,
+        "n_people": 3191,
+        "accuracy": [
+          0.9881959910913141,
+          0.9865759098182315,
+          0.9897579058084311
+        ]
+      },
+      "0.097-0.481": {
+        "n_hands": 31430,
+        "n_people": 3125,
+        "accuracy": [
+          0.9850779510022272,
+          0.9828589251613338,
+          0.9872594095853205
+        ]
+      }
+    }
+  },
+  "wiki": [
+    {
+      "file": "Chinesische.Zahl.Eins.jpg",
+      "number": 1,
+      "predicted": "1",
+      "p_true": 0.9957448361441807,
+      "licence": "CC BY-SA 3.0",
+      "author": "Ningling",
+      "page": "https://commons.wikimedia.org/wiki/File:Chinesische.Zahl.Eins.jpg"
+    },
+    {
+      "file": "Chinesische.Zahl.Zwei.jpg",
+      "number": 2,
+      "predicted": "2",
+      "p_true": 0.996414313049361,
+      "licence": "CC BY-SA 3.0",
+      "author": "Ningling",
+      "page": "https://commons.wikimedia.org/wiki/File:Chinesische.Zahl.Zwei.jpg"
+    },
+    {
+      "file": "Chinesische.Zahl.Drei.jpg",
+      "number": 3,
+      "predicted": "3",
+      "p_true": 0.996980296266576,
+      "licence": "CC BY-SA 3.0",
+      "author": "Ningling",
+      "page": "https://commons.wikimedia.org/wiki/File:Chinesische.Zahl.Drei.jpg"
+    },
+    {
+      "file": "Chinese_number_three.jpg",
+      "number": 3,
+      "predicted": "none",
+      "p_true": 0.0038344097623104227,
+      "licence": "CC BY-SA 2.5",
+      "author": "Giovanni Giuseppe Nicosia\nderivative work: Alex brollo (talk) Contrib",
+      "page": "https://commons.wikimedia.org/wiki/File:Chinese_number_three.jpg"
+    },
+    {
+      "file": "Chinesische.Zahl.Vier.jpg",
+      "number": 4,
+      "predicted": "4",
+      "p_true": 0.9977733813881283,
+      "licence": "CC BY-SA 3.0",
+      "author": "Ningling",
+      "page": "https://commons.wikimedia.org/wiki/File:Chinesische.Zahl.Vier.jpg"
+    },
+    {
+      "file": "Chinesische.Zahl.Fuenf.jpg",
+      "number": 5,
+      "predicted": "5",
+      "p_true": 0.9975440722281003,
+      "licence": "CC BY-SA 3.0",
+      "author": "Ningling",
+      "page": "https://commons.wikimedia.org/wiki/File:Chinesische.Zahl.Fuenf.jpg"
+    },
+    {
+      "file": "Chinesische.Zahl.Sechs.jpg",
+      "number": 6,
+      "predicted": "none",
+      "p_true": 0.36555068897236725,
+      "licence": "CC BY-SA 3.0",
+      "author": "Ningling",
+      "page": "https://commons.wikimedia.org/wiki/File:Chinesische.Zahl.Sechs.jpg"
+    },
+    {
+      "file": "Chinesische.Zahl.Sieben.jpg",
+      "number": 7,
+      "predicted": "none",
+      "p_true": 0.0025036557750696153,
+      "licence": "CC BY-SA 3.0",
+      "author": "Ningling",
+      "page": "https://commons.wikimedia.org/wiki/File:Chinesische.Zahl.Sieben.jpg"
+    },
+    {
+      "file": "Gesture_of_number_7_in_coastal_South_China.jpg",
+      "number": 7,
+      "predicted": "8",
+      "p_true": 0.00019911051545276905,
+      "licence": "CC BY-SA 4.0",
+      "author": "Yejianfei",
+      "page": "https://commons.wikimedia.org/wiki/File:Gesture_of_number_7_in_coastal_South_China.jpg"
+    },
+    {
+      "file": "Chinesische.Zahl.Acht.jpg",
+      "number": 8,
+      "predicted": "8",
+      "p_true": 0.9955735337604376,
+      "licence": "CC BY-SA 3.0",
+      "author": "Ningling",
+      "page": "https://commons.wikimedia.org/wiki/File:Chinesische.Zahl.Acht.jpg"
+    },
+    {
+      "file": "Gesture_of_number_8_in_coastal_South_China.jpg",
+      "number": 8,
+      "predicted": "none",
+      "p_true": 0.00979930392242134,
+      "licence": "CC BY-SA 4.0",
+      "author": "Yejianfei",
+      "page": "https://commons.wikimedia.org/wiki/File:Gesture_of_number_8_in_coastal_South_China.jpg"
+    },
+    {
+      "file": "Chinesische.Zahl.Neun.jpg",
+      "number": 9,
+      "predicted": "none",
+      "p_true": 0.2130112900254868,
+      "licence": "CC BY-SA 3.0",
+      "author": "Ningling",
+      "page": "https://commons.wikimedia.org/wiki/File:Chinesische.Zahl.Neun.jpg"
+    },
+    {
+      "file": "Chinesische.Zahl.Zehn.jpg",
+      "number": 10,
+      "predicted": "10",
+      "p_true": 0.9986026192810213,
+      "licence": "CC BY-SA 3.0",
+      "author": "Ningling",
+      "page": "https://commons.wikimedia.org/wiki/File:Chinesische.Zahl.Zehn.jpg"
+    }
+  ]
+}

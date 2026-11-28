@@ -105,14 +105,19 @@ async function start() {
       Model.load("./model.json"),
     ]);
     model = m;
-    landmarker = await HandLandmarker.createFromOptions(vision, {
+    const options = (delegate) => ({
       baseOptions: {
         modelAssetPath: "https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task",
-        delegate: "GPU",
+        delegate,
       },
       runningMode: "VIDEO",
       numHands: 1,
     });
+    try {
+      landmarker = await HandLandmarker.createFromOptions(vision, options("GPU"));
+    } catch {
+      landmarker = await HandLandmarker.createFromOptions(vision, options("CPU")); // no WebGL
+    }
     const stream = await navigator.mediaDevices.getUserMedia({ video: { width: 960, height: 540 }, audio: false });
     video.srcObject = stream;
     await video.play();
