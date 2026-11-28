@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>一到十 · yidaoshi</title>
+  <meta name="description" content="Count from one to ten on one hand, the Chinese way, and let your webcam read it. Runs in your browser; no image leaves your device.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>十</text></svg>">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1><span class="hanzi-title">一到十</span> yidaoshi</h1>
+    <p class="lede">In China one hand counts to ten. Show a number to your webcam and see it read back.
+      Trained on the hands of 51,000 people, so it should work on yours.</p>
+  </header>
+
+  <main>
+    <section id="stage" class="stage">
+      <video id="video" playsinline muted></video>
+      <canvas id="overlay"></canvas>
+      <div class="stage-cover">
+        <button id="start" type="button">Start camera</button>
+        <p class="privacy">Everything runs in this page. No image leaves your device.</p>
+        <p id="error" class="error" role="alert"></p>
+      </div>
+    </section>
+
+    <section class="panel" aria-live="polite">
+      <div class="readout">
+        <div id="number" class="number">–</div>
+        <div class="number-side">
+          <div id="hanzi" class="hanzi"></div>
+          <div id="pinyin" class="pinyin">show me a hand</div>
+        </div>
+      </div>
+      <label class="meter-label">confidence<div class="meter"><div id="conf-bar"></div></div></label>
+      <label class="meter-label">hold steady<div class="meter hold"><div id="hold-bar"></div></div></label>
+
+      <div class="challenge-row">
+        <span id="challenge">Count to ten: show 1 (一)</span>
+        <span id="counted" class="counted">0 / 10</span>
+        <button id="reset" type="button" class="link">restart</button>
+      </div>
+      <div id="guide" class="guide" aria-label="The ten hand shapes"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Hand landmarks by MediaPipe; classifier trained on HaGRIDv2 (65,977 people) plus synthesised 7 and 9.
+      <a href="https://github.com/Polluxgnr/yidaoshi">Code, data and evaluation on GitHub</a>.</p>
+  </footer>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

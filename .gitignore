@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.pytest_cache/
+.ruff_cache/
+
+# data and experiment artefacts (datasets keep their own licences; rebuild with the scripts)
+data/
+experiments/
+experiments_*.log
+*.pkl
+
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
